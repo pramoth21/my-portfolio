@@ -214,10 +214,11 @@ ul {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--primary-bg-dark);
+    background-color: var(--primary-bg-dark); /* Fallback color */
     position: relative;
     overflow: hidden;
 
+    /* Astrological Background Nebula */
     background-image: url('assets/code2.jpg'); /* Make sure this path is correct */
     background-size: 150% 120%; /* Make the background larger than the viewport for movement */
     background-position: 0% 0%; /* Initial position */
@@ -249,7 +250,7 @@ ul {
     border-radius: 50%;
     object-fit: cover;
     z-index: 5;
-    position: relative; 
+    position: relative;
     animation: cosmicPulse 4s ease-in-out infinite alternate, fadeInImage 1.2s ease-out forwards;
 }
 
@@ -275,7 +276,7 @@ ul {
     background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%);
     filter: blur(80px);
     z-index: 0;
-    animation-delay: 25s; /* Stagger the second glow's animation more */
+    animation-delay: 4s; /* Stagger the second glow's animation more */
 }
 
 .hero-content {
@@ -283,15 +284,18 @@ ul {
     min-width: 450px;
 }
 
-
-.greeting {
+/* Staggered text animations for hero-content children */
+.hero-content .greeting {
     font-size: 22px;
     color: var(--accent-blue);
     margin-bottom: 5px;
     font-weight: 500;
+    opacity: 0; /* Hide initially */
+    animation: slideInFromLeft 0.8s ease-out forwards;
+    animation-delay: 0.5s; /* Delay for first element */
 }
 
-.name {
+.hero-content .name {
     font-size: 58px;
     font-weight: 800;
     margin-bottom: 10px;
@@ -299,15 +303,21 @@ ul {
     background: linear-gradient(90deg, var(--text-color-light), var(--accent-blue));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    opacity: 0; /* Hide initially */
+    animation: slideInFromLeft 0.8s ease-out forwards;
+    animation-delay: 0.7s; /* Delay for second element */
 }
 
-.title {
+.hero-content .title {
     font-size: 26px;
     font-weight: 600;
     color: var(--text-color-muted);
     margin-bottom: 25px;
     display: flex;
     align-items: baseline;
+    opacity: 0; /* Hide initially */
+    animation: slideInFromLeft 0.8s ease-out forwards;
+    animation-delay: 0.9s; /* Delay for third element */
 }
 
 .title .typing-effect {
@@ -322,15 +332,22 @@ ul {
     color: var(--text-color-muted);
     margin-bottom: 35px;
     max-width: 600px;
+    opacity: 0; /* Hide initially */
+    animation: slideInFromLeft 0.8s ease-out forwards;
+    animation-delay: 1.1s; /* Delay for fourth element */
 }
 
 .social-links {
     display: flex;
     gap: 15px;
     margin-bottom: 35px;
+    opacity: 0; /* Hide initially */
+    animation: slideInFromLeft 0.8s ease-out forwards;
+    animation-delay: 1.3s; /* Delay for social links */
 }
 
-.social-icon {
+/* Individual social icons can also pop-in with further staggering if desired */
+.social-links .social-icon {
     font-size: 20px;
     color: var(--text-color-muted);
     width: 42px;
@@ -342,17 +359,34 @@ ul {
     align-items: center;
     transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
     border: 1px solid var(--border-color-light);
+    opacity: 1; /* start transparent */
+    animation: popIn 0.6s ease-out forwards;
 }
 
-.social-icon:hover {
-    background-color: var(--accent-blue);
-    color: var(--text-color-light);
-    transform: translateY(-3px) scale(1.05);
+/* Keyframes to fade in and pop slightly */
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
+/* Example for staggering social icons */
+.social-links .social-icon:nth-child(1) { animation-delay: 1.5s; }
+.social-links .social-icon:nth-child(2) { animation-delay: 1.6s; }
+.social-links .social-icon:nth-child(3) { animation-delay: 1.7s; }
+.social-links .social-icon:nth-child(4) { animation-delay: 1.8s; }
+
 
 .hero-buttons {
     display: flex;
     gap: 20px;
+    opacity: 0; /* Hide initially */
+    animation: slideInFromLeft 0.8s ease-out forwards;
+    animation-delay: 1.5s; /* Delay for buttons */
 }
 
 /* Stats Section */
@@ -371,19 +405,56 @@ ul {
 }
 
 .stat-item {
+    position: relative; 
     padding: 20px;
     border-radius: 10px;
-    background-color: var(--primary-bg-dark);
-    border: 1px solid var(--border-color-light);
+    background-color: var(--primary-bg-dark); 
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease, background-color 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
 }
+
+.stat-item::before {
+    content: '';
+    position: absolute;
+    top: -50%; 
+    left: -50%; 
+    width: 200%; 
+    height: 200%;
+    background: conic-gradient(from var(--rotate-angle, 0deg), var(--light-blue-glow) 0%, var(--accent-blue) 25%, transparent 50%, transparent 100%);
+
+    animation: rotateBorder 4s linear infinite; 
+    z-index: -1; 
+    border-radius: inherit; 
+}
+
+
+.stat-item::after {
+    content: "";
+    position: absolute;
+    inset: 5px; 
+    background: var(--primary-bg-dark); 
+    border-radius: inherit; 
+    z-index: -1;
+}
+
+
+.stat-item > * { 
+    position: relative;
+    z-index: 2; 
+}
+
 
 .stat-item:hover {
     transform: translateY(-5px);
-    background-color: var(--accent-blue);
-    color: var(--text-color-light);
+    box-shadow: 0 8px 25px rgba(0, 166, 255, 0.4); 
 }
+
 
 .stat-item:hover .stat-number,
 .stat-item:hover .stat-text {
@@ -466,18 +537,96 @@ ul {
 
 @keyframes glowEffect {
     0% {
-        transform: scale(0.9);
+        transform: scale(0.9) rotate(0deg);
         opacity: 0.3;
+        filter: blur(60px);
+    }
+    25% {
+        transform: scale(1.05) rotate(45deg) translateX(5px);
+        opacity: 0.6;
+        filter: blur(70px);
     }
     50% {
-        transform: scale(1.05);
-        opacity: 0.6;
+        transform: scale(0.9) rotate(90deg) translateY(-5px);
+        opacity: 0.4;
+        filter: blur(65px);
+    }
+    75% {
+        transform: scale(1.1) rotate(135deg) translateX(-5px);
+        opacity: 0.7;
+        filter: blur(80px);
     }
     100% {
-        transform: scale(0.9);
+        transform: scale(0.9) rotate(180deg); /* Full half-circle rotation */
         opacity: 0.3;
+        filter: blur(60px);
     }
 }
+
+
+@keyframes cosmicPulse {
+    0% { transform: scale(1); box-shadow: 0 0 20px rgba(2, 65, 133, 0.2); }
+    50% { transform: scale(1.02); box-shadow: 0 0 40px rgba(0, 123, 255, 0.6); }
+    100% { transform: scale(1); box-shadow: 0 0 20px rgba(2, 65, 133, 0.2); }
+}
+
+@keyframes nebulaDrift {
+    0% { background-position: 0% 0%; } /* Start at top-left */
+    100% { background-position: 100% 100%; } /* End at bottom-right */
+}
+
+/* New: For floating "star" elements (if added to HTML) */
+@keyframes starFloat {
+    0% { transform: translate(0, 0); opacity: 0.8; }
+    25% { transform: translate(10px, -10px); opacity: 0.6; }
+    50% { transform: translate(0, 10px); opacity: 1; }
+    75% { transform: translate(-10px, -5px); opacity: 0.7; }
+    100% { transform: translate(0, 0); opacity: 0.8; }
+}
+
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Keyframes for the rotating border */
+@keyframes rotateBorder {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
 
 /* Responsive Design */
 @media (max-width: 1024px) {
@@ -541,7 +690,7 @@ ul {
         gap: 5px;
     }
     .hero-section {
-        padding-top: 200px; /* Adjust for taller wrapped navbar */
+        padding-top: 200px; 
     }
     .hero-image-wrapper {
         width: 300px;
@@ -557,7 +706,7 @@ ul {
         font-size: 16px;
     }
     .stats-grid {
-        grid-template-columns: 1fr; /* Stack stats vertically */
+        grid-template-columns: 1fr; 
     }
     .stat-number {
         font-size: 48px;
@@ -597,10 +746,12 @@ ul {
 }
 
 
-@keyframes fadeInText {
+
+
+@keyframes slideInUp {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(50px);
     }
     to {
         opacity: 1;
@@ -608,7 +759,7 @@ ul {
     }
 }
 
-@keyframes fadeInImage {
+@keyframes scaleIn {
     from {
         opacity: 0;
         transform: scale(0.8);
@@ -619,94 +770,381 @@ ul {
     }
 }
 
-@keyframes glowEffect {
-    0% {
-        transform: scale(0.9) rotate(0deg);
-        opacity: 0.3;
-        filter: blur(60px);
-    }
-    25% {
-        transform: scale(1.05) rotate(45deg) translateX(5px);
-        opacity: 0.6;
-        filter: blur(70px);
-    }
-    50% {
-        transform: scale(0.9) rotate(90deg) translateY(-5px);
-        opacity: 0.4;
-        filter: blur(65px);
-    }
-    75% {
-        transform: scale(1.1) rotate(135deg) translateX(-5px);
-        opacity: 0.7;
-        filter: blur(80px);
-    }
-    100% {
-        transform: scale(0.9) rotate(180deg); /* Full half-circle rotation */
-        opacity: 0.3;
-        filter: blur(60px);
-    }
+@keyframes glowPulseAbout {
+    0% { transform: scale(0.9); opacity: 0.3; }
+    50% { transform: scale(1.05); opacity: 0.7; }
+    100% { transform: scale(0.9); opacity: 0.3; }
+}
+
+@keyframes aboutImageRotateGlow {
+    0% { transform: rotate(0deg) scale(0.9); opacity: 0.5; }
+    50% { transform: rotate(180deg) scale(1.1); opacity: 0.8; }
+    100% { transform: rotate(360deg) scale(0.9); opacity: 0.5; }
 }
 
 
-@keyframes cosmicPulse {
-    0% { transform: scale(1); box-shadow: 0 0 20px rgba(2, 65, 133, 0.2); }
-    50% { transform: scale(1.02); box-shadow: 0 0 40px rgba(0, 123, 255, 0.6); }
-    100% { transform: scale(1); box-shadow: 0 0 20px rgba(2, 65, 133, 0.2); }
-}
-
-/* Optional: Add a subtle background nebula drift to the hero section */
-@keyframes nebulaDrift {
-    0% { background-position: 0% 0%; }
-    100% { background-position: 100% 100%; }
-}
-
-/* New: For floating "star" elements (if added to HTML) */
-@keyframes starFloat {
-    0% { transform: translate(0, 0); opacity: 0.8; }
-    25% { transform: translate(10px, -10px); opacity: 0.6; }
-    50% { transform: translate(0, 10px); opacity: 1; }
-    75% { transform: translate(-10px, -5px); opacity: 0.7; }
-    100% { transform: translate(0, 0); opacity: 0.8; }
-}
 
 
-@keyframes slideInFromLeft {
+
+
+
+
+/* --- New About Section Animations --- */
+@keyframes slideInUp {
     from {
         opacity: 0;
-        transform: translateX(-50px);
+        transform: translateY(50px);
     }
     to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateY(0);
     }
 }
 
-@keyframes slideInFromRight {
+@keyframes scaleIn {
     from {
         opacity: 0;
-        transform: translateX(50px);
+        transform: scale(0.8);
     }
     to {
         opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes popIn {
-    0% {
-        opacity: 0;
-        transform: scale(0.5);
-    }
-    70% {
-        opacity: 1;
-        transform: scale(1.1);
-    }
-    100% {
         transform: scale(1);
     }
 }
 
-@keyframes nebulaDrift {
-    0% { background-position: 0% 0%; } /* Start at top-left */
-    100% { background-position: 100% 100%; } /* End at bottom-right */
+@keyframes glowPulseAbout {
+    0% { transform: scale(0.9); opacity: 0.3; }
+    50% { transform: scale(1.05); opacity: 0.7; }
+    100% { transform: scale(0.9); opacity: 0.3; }
+}
+
+@keyframes aboutImageRotateGlow {
+    0% { transform: rotate(0deg) scale(0.9); opacity: 0.5; }
+    50% { transform: rotate(180deg) scale(1.1); opacity: 0.8; }
+    100% { transform: rotate(360deg) scale(0.9); opacity: 0.5; }
+}
+
+
+/* --- About Section Styles --- */
+.about-section {
+    margin-top:50px;
+    background-color: var(--primary-bg-dark); /* Using your primary dark background */
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden; /* To contain image glows */
+}
+
+.about-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px; /* Increased gap */
+    flex-wrap: wrap; /* Allow wrapping for responsiveness */
+}
+
+.about-content {
+    flex: 2;
+    min-width: 300px;
+    text-align: center; /* Center the text */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Horizontally center the content inside */
+}
+.about-image {
+    flex: 1; /* Takes less space than content */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 400px; /* Ensure fixed size for image container */
+    height: 400px;
+    flex-shrink: 0; /* Prevent shrinking */
+    opacity: 0; /* Hidden for animation */
+    animation: scaleIn 1s ease-out forwards;
+    animation-delay: 0.5s;
+}
+
+.profile-img-about {
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+    object-fit: cover;
+    z-index: 5;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.3); /* Match theme glow */
+    animation: cosmicPulse 4s ease-in-out infinite alternate; /* Re-use cosmic pulse */
+}
+
+.about-glow-1, .about-glow-2 {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: aboutImageRotateGlow 10s linear infinite alternate; /* New rotation glow */
+}
+
+.about-glow-1 {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, var(--light-blue-glow) 0%, transparent 60%);
+    filter: blur(50px);
+    z-index: 1;
+    animation-delay: 0s;
+}
+
+.about-glow-2 {
+    width: 115%;
+    height: 115%;
+    background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%);
+    filter: blur(70px);
+    z-index: 0;
+    animation-delay: 5s; /* Stagger the second glow */
+}
+
+.section-title {
+    font-size: 45px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-color-light);
+   
+    display: inline-block;
+    padding-bottom: 15px;
+    opacity: 0; /* Hidden for animation */
+    animation: slideInUp 0.8s ease-out forwards;
+    animation-delay: 0.2s;
+}
+
+.section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+.about-intro, .about-details p {
+    font-size: 18px;
+    color: var(--text-color-muted);
+    margin-bottom: 20px;
+    line-height: 1.7;
+    opacity: 0; /* Hidden for animation */
+    animation: slideInUp 0.8s ease-out forwards;
+}
+.about-intro { animation-delay: 0.4s; }
+.about-details p:nth-child(1) { animation-delay: 0.6s; }
+.about-details p:nth-child(2) { animation-delay: 0.8s; }
+
+.highlight-text {
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+
+
+/* Responsive adjustments for About Section */
+@media (max-width: 1024px) {
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 50px;
+    }
+    .about-content {
+        order: 2; /* Content below image on smaller screens */
+    }
+    .about-image {
+        order: 1; /* Image above content */
+        margin-bottom: 0;
+    }
+    .section-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .about-skills-grid {
+        grid-template-columns: 1fr; /* Stack skills vertically */
+    }
+}
+
+@media (max-width: 768px) {
+    .about-image {
+        width: 300px;
+        height: 300px;
+    }
+    .section-title {
+        font-size: 38px;
+    }
+    .about-intro, .about-details p {
+        font-size: 16px;
+    }
+    .skill-item h3 {
+        font-size: 18px;
+    }
+    .skill-item p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-image {
+        width: 250px;
+        height: 250px;
+    }
+    .section-title {
+        font-size: 32px;
+    }
+    .about-cta .btn {
+        width: 100%;
+    }
+}
+
+
+.about-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.skill-item {
+  background-color: var(--secondary-bg-dark);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 166, 255, 0.1);
+  border: 1px solid var(--border-color-light);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  animation: slideInUp 0.8s ease-out forwards;
+}
+
+.skill-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 166, 255, 0.3);
+}
+
+.skill-item h3 {
+  font-size: 20px;
+  margin-top: 20px;
+  color: var(--accent-blue);
+}
+
+.skill-item p {
+  font-size: 16px;
+  color: var(--text-color-muted);
+  line-height: 1.6;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* icon starts at top */
+  background-color: var(--secondary-bg-dark);
+  padding: 25px 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 166, 255, 0.1);
+  border: 1px solid var(--border-color-light);
+  text-align: center;
+  position: relative;
+  overflow: visible; /* allow accent circle to show outside */
+}
+
+.skill-icon {
+  font-size: 25px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--accent-blue);
+  color: #fff;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 2; /* above accent circle */
+  transition: transform 0.3s ease;
+}
+
+/* Accent circle behind the icon */
+.skill-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 166, 255, 0.15); /* subtle accent */
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1; /* behind icon */
+}
+
+.skill-item:hover .skill-icon {
+  transform: scale(1.2);
+}
+
+/* Skill Circles */
+.skill-circles {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.skill-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100px;
+  opacity: 0;
+}
+
+.circle {
+  width: 100px;
+  height: 100px;
+  position: relative;
+}
+
+.mask, .fill {
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  border-radius: 50%;
+}
+
+.mask {
+  clip: rect(0px, 100px, 100px, 50px);
+}
+
+.fill {
+  background: var(--accent-blue);
+  clip: rect(0px, 50px, 100px, 0px);
+  transform: rotate(0deg);
+  transition: transform 1s ease-out;
+}
+
+.mask.full .fill {
+  background: var(--accent-blue);
+}
+
+.inside-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--secondary-bg-dark);
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: var(--accent-blue);
+  font-size: 16px;
+}
+
+.skill-circle p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--text-color-muted);
+}
+
+/* Slide-up animation */
+@keyframes slideInUp {
+  0% {opacity: 0; transform: translateY(20px);}
+  100% {opacity: 1; transform: translateY(0);}
 }
