@@ -132,5 +132,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     skillItems.forEach(item => skillObserver.observe(item));
 
+    
+const creativeEduCards = document.querySelectorAll('.edu-card');
+const creativeEduObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+
+creativeEduCards.forEach(card => creativeEduObserver.observe(card));
+
+
+const projectCards = document.querySelectorAll('.project-card');
+const projectObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+
+projectCards.forEach(card => projectObserver.observe(card));
+
+
 });
 
