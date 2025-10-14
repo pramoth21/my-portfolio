@@ -157,5 +157,99 @@ const projectObserver = new IntersectionObserver((entries) => {
 projectCards.forEach(card => projectObserver.observe(card));
 
 
+
+
+
+
+
+// =============================
+// Project Carousel: auto-slide + pause-on-hover + dots
+// =============================
+document.querySelectorAll('.project-carousel').forEach((carousel) => {
+  const slidesWrap = carousel.querySelector('.slides');
+  const slides = carousel.querySelectorAll('.slide');
+  const slideCount = slides.length;
+  let index = 0;
+  const intervalMs = 3000; // change slide every 3s
+  let timer = null;
+
+  // optional dots UI
+  const dotsEl = document.createElement('div');
+  dotsEl.className = 'dots';
+  for (let i = 0; i < slideCount; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.dataset.idx = i;
+    d.addEventListener('click', () => {
+      goToSlide(parseInt(d.dataset.idx, 10));
+      restartTimer();
+    });
+    dotsEl.appendChild(d);
+  }
+  carousel.appendChild(dotsEl);
+
+  function updateDots() {
+    const dots = carousel.querySelectorAll('.dot');
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+  }
+
+  function goToSlide(i) {
+    index = (i + slideCount) % slideCount;
+    slidesWrap.style.transform = `translateX(-${index * 100}%)`;
+    updateDots();
+  }
+
+  function nextSlide() {
+    goToSlide(index + 1);
+  }
+
+  function startTimer() {
+    if (timer) return;
+    timer = setInterval(nextSlide, intervalMs);
+  }
+
+  function stopTimer() {
+    if (!timer) return;
+    clearInterval(timer);
+    timer = null;
+  }
+
+  function restartTimer() {
+    stopTimer();
+    startTimer();
+  }
+
+  // pause on hover and focus
+  carousel.addEventListener('mouseenter', stopTimer);
+  carousel.addEventListener('mouseleave', startTimer);
+  carousel.addEventListener('focusin', stopTimer);
+  carousel.addEventListener('focusout', startTimer);
+
+  // initialize
+  goToSlide(0);
+  startTimer();
+});
+
+
+const contactElements = document.querySelectorAll('.contact-animation');
+
+const contactObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            // Stagger the two main wrappers
+            if (entry.target.classList.contains('contact-form-wrapper')) {
+                entry.target.style.animationDelay = '0.3s'; // Form slides in first
+            } else if (entry.target.classList.contains('contact-details-wrapper')) {
+                entry.target.style.animationDelay = '0.5s'; // Details slide in second
+            }
+
+            // Apply the shared animation class
+            entry.target.classList.add('visible');
+            contactObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 }); // Trigger when 15% visible
+
+contactElements.forEach(element => contactObserver.observe(element));
 });
 
