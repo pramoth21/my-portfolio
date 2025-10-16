@@ -230,22 +230,15 @@ document.querySelectorAll('.project-carousel').forEach((carousel) => {
   startTimer();
 });
 
-
 const contactElements = document.querySelectorAll('.contact-animation');
 
-const contactObserver = new IntersectionObserver((entries) => {
+const contactObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            // Stagger the two main wrappers
-            if (entry.target.classList.contains('contact-form-wrapper')) {
-                entry.target.style.animationDelay = '0.3s'; // Form slides in first
-            } else if (entry.target.classList.contains('contact-details-wrapper')) {
-                entry.target.style.animationDelay = '0.5s'; // Details slide in second
-            }
-
             // Apply the shared animation class
             entry.target.classList.add('visible');
-            contactObserver.unobserve(entry.target);
+            // Stop observing once visible
+            observer.unobserve(entry.target); 
         }
     });
 }, { threshold: 0.15 }); // Trigger when 15% visible
